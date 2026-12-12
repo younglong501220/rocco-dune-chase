@@ -1,10 +1,10 @@
 import { 
   GameMode, 
   GameState, 
-  CoyoteEntity, 
-  RoadRunnerEntity, 
+  RaccoonEntity, 
+  JerboaEntity, 
   Platform, 
-  AcmeItem, 
+  TinkerItem, 
   Obstacle, 
   ActiveTnt, 
   ActiveSpring, 
@@ -23,7 +23,7 @@ const SIGN_TEXTS = [
   'OH DEAR!',
   'OOPS...',
   'WHY ME?!',
-  'ACME WARRANTY?',
+  'TINKERCO WARRANTY?',
   'GOODBYE WORLD!'
 ];
 
@@ -40,16 +40,16 @@ export class GameEngine {
   public cameraX: number = 0;
   public screenShake: number = 0;
 
-  // Iris transition ('That's All Folks!' circle wipe)
+  // Iris transition (circle wipe)
   public irisRadius: number = 1; // 1 = fully open, 0 = closed
   public irisTarget: number = 1;
   public irisSpeed: number = 0.03;
 
   // Entities
-  public coyote!: CoyoteEntity;
-  public roadRunner!: RoadRunnerEntity;
+  public raccoon!: RaccoonEntity;
+  public jerboa!: JerboaEntity;
   public platforms: Platform[] = [];
-  public items: AcmeItem[] = [];
+  public items: TinkerItem[] = [];
   public obstacles: Obstacle[] = [];
   public activeTnts: ActiveTnt[] = [];
   public activeSprings: ActiveSpring[] = [];
@@ -84,8 +84,8 @@ export class GameEngine {
     return LEVELS[this.currentLevelIndex % LEVELS.length];
   }
 
-  public getDistanceToRoadRunner(): number {
-    return Math.max(0, Math.round(this.roadRunner.x - this.coyote.x));
+  public getDistanceToJerboa(): number {
+    return Math.max(0, Math.round(this.jerboa.x - this.raccoon.x));
   }
 
   public getLevelLength(): number {
@@ -98,7 +98,7 @@ export class GameEngine {
     this.currentLevelIndex = levelIndex;
     const level = this.getCurrentLevel();
 
-    this.coyote = {
+    this.raccoon = {
       x: 100,
       y: 280,
       w: 42,
@@ -120,12 +120,12 @@ export class GameEngine {
       animFrame: 0
     };
 
-    this.roadRunner = {
+    this.jerboa = {
       x: 650,
       y: 288,
       w: 48,
       h: 52,
-      vx: level.roadRunnerBaseSpeed,
+      vx: level.jerboaBaseSpeed,
       vy: 0,
       facing: 1,
       feetSpin: 0,
@@ -180,7 +180,7 @@ export class GameEngine {
     this.resetLevel(0, 'story');
     this.setState('PLAYING');
     sound.enableAudio();
-    this.spawnSpeechPop(this.coyote.x, this.coyote.y - 30, 'CHASE IS ON!', '#ffeb3b');
+    this.spawnSpeechPop(this.raccoon.x, this.raccoon.y - 30, 'CHASE IS ON!', '#ffeb3b');
   }
 
   public startEndlessGame(): void {
@@ -189,7 +189,7 @@ export class GameEngine {
     this.resetLevel(0, 'endless');
     this.setState('PLAYING');
     sound.enableAudio();
-    this.spawnSpeechPop(this.coyote.x, this.coyote.y - 30, 'ENDLESS CANYON!', '#ff5722');
+    this.spawnSpeechPop(this.raccoon.x, this.raccoon.y - 30, 'ENDLESS CANYON!', '#ff5722');
   }
 
   public setState(newState: GameState): void {
@@ -213,83 +213,83 @@ export class GameEngine {
 
   // User Action Triggers
   public moveLeft(active: boolean): void {
-    if (this.state !== 'PLAYING' || this.coyote.cliffHangTimer > 0 || this.coyote.squashTimer > 0) return;
+    if (this.state !== 'PLAYING' || this.raccoon.cliffHangTimer > 0 || this.raccoon.squashTimer > 0) return;
     if (active) {
-      this.coyote.vx = this.coyote.isRocketing ? -9.5 : -4.5;
-      this.coyote.facing = -1;
-    } else if (this.coyote.vx < 0) {
-      this.coyote.vx = 0;
+      this.raccoon.vx = this.raccoon.isRocketing ? -9.5 : -4.5;
+      this.raccoon.facing = -1;
+    } else if (this.raccoon.vx < 0) {
+      this.raccoon.vx = 0;
     }
   }
 
   public moveRight(active: boolean): void {
-    if (this.state !== 'PLAYING' || this.coyote.cliffHangTimer > 0 || this.coyote.squashTimer > 0) return;
+    if (this.state !== 'PLAYING' || this.raccoon.cliffHangTimer > 0 || this.raccoon.squashTimer > 0) return;
     if (active) {
-      this.coyote.vx = this.coyote.isRocketing ? 10.5 : 4.8;
-      this.coyote.facing = 1;
-    } else if (this.coyote.vx > 0) {
-      this.coyote.vx = 0;
+      this.raccoon.vx = this.raccoon.isRocketing ? 10.5 : 4.8;
+      this.raccoon.facing = 1;
+    } else if (this.raccoon.vx > 0) {
+      this.raccoon.vx = 0;
     }
   }
 
   public jump(): void {
     if (this.state !== 'PLAYING') return;
-    if (this.coyote.grounded && this.coyote.cliffHangTimer === 0 && this.coyote.squashTimer === 0) {
-      this.coyote.vy = -13;
-      this.coyote.grounded = false;
-      this.coyote.actionState = 'jumping';
+    if (this.raccoon.grounded && this.raccoon.cliffHangTimer === 0 && this.raccoon.squashTimer === 0) {
+      this.raccoon.vy = -13;
+      this.raccoon.grounded = false;
+      this.raccoon.actionState = 'jumping';
       sound.playJump();
-      this.addPuffCloud(this.coyote.x + this.coyote.w / 2, this.coyote.y + this.coyote.h, 6, '#edd6b8');
+      this.addPuffCloud(this.raccoon.x + this.raccoon.w / 2, this.raccoon.y + this.raccoon.h, 6, '#edd6b8');
     }
   }
 
   public activateRocket(active: boolean): void {
-    if (this.state !== 'PLAYING' || this.coyote.squashTimer > 0) return;
-    if (active && this.coyote.rocketFuel > 5) {
-      this.coyote.isRocketing = true;
+    if (this.state !== 'PLAYING' || this.raccoon.squashTimer > 0) return;
+    if (active && this.raccoon.rocketFuel > 5) {
+      this.raccoon.isRocketing = true;
       sound.playRocketBurst();
-      this.spawnSpeechPop(this.coyote.x, this.coyote.y - 20, 'BOOST!', '#ff3d00');
+      this.spawnSpeechPop(this.raccoon.x, this.raccoon.y - 20, 'BOOST!', '#ff3d00');
     } else {
-      this.coyote.isRocketing = false;
+      this.raccoon.isRocketing = false;
     }
   }
 
   public deploySpring(): void {
-    if (this.state !== 'PLAYING' || this.coyote.springsCount <= 0 || this.coyote.squashTimer > 0) return;
-    this.coyote.springsCount--;
-    this.coyote.vy = -18.5; // Massive comic bounce
-    this.coyote.grounded = false;
-    this.coyote.actionState = 'spring';
+    if (this.state !== 'PLAYING' || this.raccoon.springsCount <= 0 || this.raccoon.squashTimer > 0) return;
+    this.raccoon.springsCount--;
+    this.raccoon.vy = -18.5; // Massive comic bounce
+    this.raccoon.grounded = false;
+    this.raccoon.actionState = 'spring';
     sound.playSpring();
-    this.spawnSpeechPop(this.coyote.x, this.coyote.y - 30, 'BOING!!', '#ffeb3b');
+    this.spawnSpeechPop(this.raccoon.x, this.raccoon.y - 30, 'BOING!!', '#ffeb3b');
     
     // Add visual spring entity on ground
     this.activeSprings.push({
       id: `spring_${Date.now()}`,
-      x: this.coyote.x + 10,
-      y: this.coyote.y + this.coyote.h - 10,
+      x: this.raccoon.x + 10,
+      y: this.raccoon.y + this.raccoon.h - 10,
       compressed: false,
       timer: 30
     });
-    this.addPuffCloud(this.coyote.x + this.coyote.w / 2, this.coyote.y + this.coyote.h, 10, '#ffd54f');
+    this.addPuffCloud(this.raccoon.x + this.raccoon.w / 2, this.raccoon.y + this.raccoon.h, 10, '#ffd54f');
     this.updateCallbacks();
   }
 
   public tossTnt(): void {
-    if (this.state !== 'PLAYING' || this.coyote.tntCount <= 0 || this.coyote.squashTimer > 0) return;
-    this.coyote.tntCount--;
+    if (this.state !== 'PLAYING' || this.raccoon.tntCount <= 0 || this.raccoon.squashTimer > 0) return;
+    this.raccoon.tntCount--;
     sound.playSignClick();
 
     // Throw TNT forward
     this.activeTnts.push({
       id: `tnt_${Date.now()}`,
-      x: this.coyote.x + (this.coyote.facing === 1 ? this.coyote.w + 10 : -15),
-      y: this.coyote.y + 10,
-      vx: (this.coyote.facing * 7) + this.coyote.vx * 0.5,
+      x: this.raccoon.x + (this.raccoon.facing === 1 ? this.raccoon.w + 10 : -15),
+      y: this.raccoon.y + 10,
+      vx: (this.raccoon.facing * 7) + this.raccoon.vx * 0.5,
       vy: -5,
       fuseTimer: 65
     });
-    this.spawnSpeechPop(this.coyote.x, this.coyote.y - 25, 'TICK TICK!', '#e53935');
+    this.spawnSpeechPop(this.raccoon.x, this.raccoon.y - 25, 'TICK TICK!', '#e53935');
     this.updateCallbacks();
   }
 
@@ -376,11 +376,11 @@ export class GameEngine {
       }
     });
 
-    // --- COYOTE UPDATE & SLAPSTICK PHYSICS ---
-    this.updateCoyote();
+    // --- RACCOON UPDATE & SLAPSTICK PHYSICS ---
+    this.updateRaccoon();
 
-    // --- ROAD RUNNER AI UPDATE ---
-    this.updateRoadRunner();
+    // --- JERBOA AI UPDATE ---
+    this.updateJerboa();
 
     // --- TNT & SPRINGS UPDATE ---
     this.updateTntAndSprings();
@@ -395,7 +395,7 @@ export class GameEngine {
     this.checkProgression();
 
     // Camera follow smoothly
-    const targetCamX = this.coyote.x - 220;
+    const targetCamX = this.raccoon.x - 220;
     this.cameraX += (targetCamX - this.cameraX) * 0.12;
     if (this.cameraX < 0) this.cameraX = 0;
 
@@ -405,8 +405,8 @@ export class GameEngine {
     }
   }
 
-  private updateCoyote(): void {
-    const c = this.coyote;
+  private updateRaccoon(): void {
+    const c = this.raccoon;
     c.animFrame++;
 
     // Invulnerability decay
@@ -565,7 +565,7 @@ export class GameEngine {
 
     // Fell down bottom chasm
     if (c.y > 520) {
-      this.respawnCoyote('FELL IN CANYON!');
+      this.respawnRaccoon('FELL IN CANYON!');
     }
 
     // Item pickups
@@ -577,38 +577,38 @@ export class GameEngine {
 
         if (item.type === 'rocket_fuel') {
           c.rocketFuel = 100;
-          this.spawnSpeechPop(item.x, item.y - 15, 'ACME FUEL +100%', '#ff9800');
+          this.spawnSpeechPop(item.x, item.y - 15, 'TINKERCO FUEL +100%', '#ff9800');
         } else if (item.type === 'spring') {
           c.springsCount = Math.min(5, c.springsCount + 2);
           this.spawnSpeechPop(item.x, item.y - 15, 'SUPER SPRINGS +2', '#ffeb3b');
         } else if (item.type === 'tnt') {
           c.tntCount = Math.min(6, c.tntCount + 2);
-          this.spawnSpeechPop(item.x, item.y - 15, 'ACME DYNAMITE +2', '#f44336');
+          this.spawnSpeechPop(item.x, item.y - 15, 'TINKERCO DYNAMITE +2', '#f44336');
         } else if (item.type === 'bird_seed') {
           this.addScore(300);
-          this.spawnSpeechPop(item.x, item.y - 15, 'FREE BIRD SEED! +300', '#8bc34a');
+          this.spawnSpeechPop(item.x, item.y - 15, 'SUNFLOWER SEEDS! +300', '#8bc34a');
         } else if (item.type === 'mystery_box') {
           c.rocketFuel = 100;
           c.springsCount += 2;
           c.tntCount += 2;
           this.addScore(500);
-          this.spawnSpeechPop(item.x, item.y - 15, 'ACME DELUXE PACK! +500', '#e91e63');
+          this.spawnSpeechPop(item.x, item.y - 15, 'TINKERCO DELUXE PACK! +500', '#e91e63');
         }
         this.addPuffCloud(item.x + item.w / 2, item.y + item.h / 2, 8, '#ffeb3b');
       }
     });
   }
 
-  private updateRoadRunner(): void {
-    const rr = this.roadRunner;
+  private updateJerboa(): void {
+    const rr = this.jerboa;
     rr.feetSpin += 0.45;
     rr.animFrame++;
 
-    // Ground Road Runner on platform or default Y
+    // Ground Zippy on platform or default Y
     rr.x += rr.vx;
     rr.y = 294;
 
-    // Road Runner speed cloud
+    // Zippy speed cloud
     if (rr.animFrame % 4 === 0) {
       this.particles.push({
         x: rr.x + 10,
@@ -624,12 +624,12 @@ export class GameEngine {
       });
     }
 
-    // Periodic "BEEP-BEEP!" taunt
+    // Periodic "ZIP-ZIP!" taunt
     rr.tauntTimer++;
     if (rr.tauntTimer > 200 + Math.random() * 60) {
       rr.tauntTimer = 0;
       sound.playBeep();
-      this.spawnSpeechPop(rr.x, rr.y - 25, 'BEEP-BEEP!! 💨', '#00e5ff');
+      this.spawnSpeechPop(rr.x, rr.y - 25, 'ZIP-ZIP!! 💨', '#00e5ff');
       
       // Temporary supersonic burst
       const prevSpeed = rr.vx;
@@ -697,13 +697,13 @@ export class GameEngine {
         this.addExplosionParticles(tnt.x + 12, tnt.y + 12);
         this.spawnSpeechPop(tnt.x, tnt.y - 25, 'KABOOM!! 💥', '#ff1744');
 
-        // Check if Coyote is caught in blast
-        const distCoyote = Math.hypot(this.coyote.x - tnt.x, this.coyote.y - tnt.y);
-        if (distCoyote < 90) {
-          this.coyote.burnTimer = 80;
-          this.coyote.vy = -12;
-          this.coyote.vx = (this.coyote.x > tnt.x ? 8 : -8);
-          this.spawnSpeechPop(this.coyote.x, this.coyote.y - 30, 'OUCH! CHARRED!', '#212121');
+        // Check if Raccoon is caught in blast
+        const distRaccoon = Math.hypot(this.raccoon.x - tnt.x, this.raccoon.y - tnt.y);
+        if (distRaccoon < 90) {
+          this.raccoon.burnTimer = 80;
+          this.raccoon.vy = -12;
+          this.raccoon.vx = (this.raccoon.x > tnt.x ? 8 : -8);
+          this.spawnSpeechPop(this.raccoon.x, this.raccoon.y - 30, 'OUCH! CHARRED!', '#212121');
         }
 
         // Destroy nearby obstacles (e.g. boulders, cacti)
@@ -730,7 +730,7 @@ export class GameEngine {
   }
 
   private updateObstacles(): void {
-    const c = this.coyote;
+    const c = this.raccoon;
 
     this.obstacles.forEach(obs => {
       // Falling Anvil Trap Trigger
@@ -757,7 +757,7 @@ export class GameEngine {
         }
       }
 
-      // Check collision with Coyote
+      // Check collision with Raccoon
       if (c.invulnerableTimer <= 0 && this.checkOverlap(c, obs)) {
         if (obs.type === 'painted_tunnel') {
           // COMIC GAG: CRASH INTO PAINTED TUNNEL WALL!
@@ -864,7 +864,7 @@ export class GameEngine {
 
     // Procedural terrain expansion for endless mode
     if (this.mode === 'endless') {
-      if (this.coyote.x + 1200 > this.endlessMaxX) {
+      if (this.raccoon.x + 1200 > this.endlessMaxX) {
         const chunk = createProceduralChunk(this.endlessMaxX, this.endlessChunkIndex++);
         this.platforms.push(...chunk.platforms);
         this.items.push(...chunk.items);
@@ -880,13 +880,13 @@ export class GameEngine {
   }
 
   private checkProgression(): void {
-    const dist = this.getDistanceToRoadRunner();
+    const dist = this.getDistanceToJerboa();
 
-    // CAUGHT ROAD RUNNER! (Victory / Stage Clear)
-    if (dist <= 48 && this.roadRunner.x > this.coyote.x - 20) {
+    // CAUGHT ZIPPY! (Victory / Stage Clear)
+    if (dist <= 48 && this.jerboa.x > this.raccoon.x - 20) {
       sound.playFanfare();
       this.addScore(2000);
-      this.spawnSpeechPop(this.coyote.x, this.coyote.y - 40, 'CAUGHT ROAD RUNNER!! 🎉', '#00e676');
+      this.spawnSpeechPop(this.raccoon.x, this.raccoon.y - 40, 'CAUGHT ZIPPY!! 🎉', '#00e676');
 
       if (this.mode === 'story') {
         if (this.currentLevelIndex < LEVELS.length - 1) {
@@ -895,34 +895,34 @@ export class GameEngine {
           this.setState('GAME_OVER'); // Won all stages!
         }
       } else {
-        // Endless: Push Road Runner forward for the next chase!
-        this.roadRunner.x += 800;
-        this.roadRunner.vx += 0.3;
-        this.spawnSpeechPop(this.roadRunner.x, this.roadRunner.y - 25, 'HE ZOOMED AWAY AGAIN! 💨', '#00e5ff');
+        // Endless: Push Zippy forward for the next chase!
+        this.jerboa.x += 800;
+        this.jerboa.vx += 0.3;
+        this.spawnSpeechPop(this.jerboa.x, this.jerboa.y - 25, 'HE ZOOMED AWAY AGAIN! 💨', '#00e5ff');
       }
     }
 
-    // Road Runner got too far ahead (Lost)
+    // Zippy got too far ahead (Lost)
     if (this.mode === 'story' && dist > 1400) {
       sound.playFallWhistle();
       this.setState('GAME_OVER');
     }
   }
 
-  private respawnCoyote(reason: string): void {
+  private respawnRaccoon(reason: string): void {
     sound.playCrash();
     this.screenShake = 18;
     this.addScore(-300);
-    this.coyote.x = Math.max(100, this.coyote.x - 200);
-    this.coyote.y = 280;
-    this.coyote.vx = 0;
-    this.coyote.vy = 0;
-    this.coyote.grounded = true;
-    this.coyote.cliffHangTimer = 0;
-    this.coyote.squashTimer = 0;
-    this.coyote.burnTimer = 40;
-    this.coyote.invulnerableTimer = 90;
-    this.spawnSpeechPop(this.coyote.x, this.coyote.y - 30, reason, '#f44336');
+    this.raccoon.x = Math.max(100, this.raccoon.x - 200);
+    this.raccoon.y = 280;
+    this.raccoon.vx = 0;
+    this.raccoon.vy = 0;
+    this.raccoon.grounded = true;
+    this.raccoon.cliffHangTimer = 0;
+    this.raccoon.squashTimer = 0;
+    this.raccoon.burnTimer = 40;
+    this.raccoon.invulnerableTimer = 90;
+    this.spawnSpeechPop(this.raccoon.x, this.raccoon.y - 30, reason, '#f44336');
   }
 
   public addScore(points: number): void {
@@ -945,12 +945,12 @@ export class GameEngine {
 
   private updateCallbacks(): void {
     if (this.onDistanceChange) {
-      const dist = this.getDistanceToRoadRunner();
+      const dist = this.getDistanceToJerboa();
       const percent = Math.max(0, Math.min(100, Math.round((1 - (dist / 1200)) * 100)));
       this.onDistanceChange(dist, percent);
     }
     if (this.onInventoryChange) {
-      this.onInventoryChange(this.coyote.rocketFuel, this.coyote.tntCount, this.coyote.springsCount);
+      this.onInventoryChange(this.raccoon.rocketFuel, this.raccoon.tntCount, this.raccoon.springsCount);
     }
     if (this.onScoreChange) {
       this.onScoreChange(this.score, this.combo);

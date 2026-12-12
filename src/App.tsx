@@ -3,12 +3,13 @@ import { GameEngine } from './game/engine';
 import { ArcadeHUD } from './components/ArcadeHUD';
 import { GameCanvas } from './components/GameCanvas';
 import { MobileControls } from './components/MobileControls';
-import { AcmeManualModal } from './components/AcmeManualModal';
+import { TinkerManualModal } from './components/TinkerManualModal';
 import { GameOverModal } from './components/GameOverModal';
 import { sound } from './game/sound';
 import { Play, Sparkles, Tv, HelpCircle, Flame, Trophy } from 'lucide-react';
 import { LEVELS } from './game/levels';
 import { GameState } from './game/types';
+import canyonBackdrop from './assets/images/dune_canyon_backdrop.jpg';
 
 export default function App() {
   const engine = useMemo(() => new GameEngine(), []);
@@ -16,7 +17,7 @@ export default function App() {
   const [gameState, setGameState] = useState<GameState>(engine.state);
   const [score, setScore] = useState<number>(0);
   const [highScore, setHighScore] = useState<number>(engine.highScore);
-  const [distance, setDistance] = useState<number>(engine.getDistanceToRoadRunner());
+  const [distance, setDistance] = useState<number>(engine.getDistanceToJerboa());
   const [distancePercent, setDistancePercent] = useState<number>(50);
   const [rocketFuel, setRocketFuel] = useState<number>(100);
   const [tntCount, setTntCount] = useState<number>(3);
@@ -102,20 +103,20 @@ export default function App() {
             {/* Poster / Hero Banner */}
             <div className="relative mb-6 rounded-2xl overflow-hidden border-2 border-amber-500/50 shadow-2xl max-h-72 aspect-[16/9] mx-auto bg-black">
               <img
-                src="/src/assets/images/coyote_title_poster_1790691095041.jpg"
-                alt="Desert Demolition Wile E. Coyote and Road Runner"
+                src={canyonBackdrop}
+                alt="Rocco's Dune Chase canyon backdrop"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4 text-left">
                 <span className="text-xs font-mono text-amber-300 font-bold uppercase tracking-wider">
-                  SEGA GENESIS 16-BIT CLASSIC HOMAGE
+                  ROCCO'S DUNE CHASE · 16-BIT STYLE CARTOON CHASE
                 </span>
                 <h1 className="font-['Bangers'] text-3xl sm:text-5xl text-[#ffeb3b] tracking-wider drop-shadow-[0_3px_3px_rgba(0,0,0,0.9)]">
-                  DESERT DEMOLITION: 防爆沙漠
+                  浣熊洛可：沙丘大追擊
                 </h1>
                 <p className="text-xs sm:text-sm text-stone-300 font-mono">
-                  威利狼與嗶嗶鳥大追逐 · ACME 極限軍火裝備 · 卡通懸崖滯空物理
+                  浣熊洛可追跳鼠吉皮 · TINKERCO 自製發明裝備 · 卡通懸崖滯空物理
                 </p>
               </div>
             </div>
@@ -162,7 +163,7 @@ export default function App() {
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/40 hover:bg-black/70 border border-amber-500/40 transition-colors"
               >
                 <HelpCircle size={15} />
-                <span>ACME 產品手冊與物理說明</span>
+                <span>TINKERCO 產品手冊與物理說明</span>
               </button>
 
               <button
@@ -219,8 +220,8 @@ export default function App() {
 
       </main>
 
-      {/* ACME Instruction & Cartoon Physics Manual Modal */}
-      <AcmeManualModal isOpen={showManual} onClose={() => setShowManual(false)} />
+      {/* TINKERCO Instruction & Cartoon Physics Manual Modal */}
+      <TinkerManualModal isOpen={showManual} onClose={() => setShowManual(false)} />
 
       {/* Game Over / Stage Victory Modal */}
       <GameOverModal
@@ -238,9 +239,9 @@ export default function App() {
       {/* Bottom Footer */}
       <footer className="w-full bg-[#120501] border-t border-stone-800/80 py-2.5 px-4 text-center text-[11px] font-mono text-stone-500">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <span>DESERT DEMOLITION © ACME CORPORATION · ALL GAGS RESERVED</span>
+          <span>ROCCO'S DUNE CHASE · ORIGINAL FAN-MADE ARCADE GAME</span>
           <div className="flex items-center gap-3 text-stone-400">
-            <span>BEEP-BEEP! 💨</span>
+            <span>ZIP-ZIP! 💨</span>
             <span>·</span>
             <span>PURE WEB AUDIO & CANVAS 2D</span>
           </div>

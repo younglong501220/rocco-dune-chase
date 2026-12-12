@@ -35,11 +35,9 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in zoom-in-95 duration-200">
       <div className="relative w-full max-w-lg bg-[#240d04] border-4 border-[#ff9100] rounded-3xl p-6 sm:p-8 shadow-[0_0_50px_rgba(255,145,0,0.4)] text-center text-white overflow-hidden">
         
-        {/* Vintage Looney Tunes concentric background circles */}
+        {/* Soft desert-sun glow background */}
         <div className="absolute inset-0 pointer-events-none opacity-20 flex items-center justify-center">
-          <div className="w-96 h-96 rounded-full border-8 border-red-600" />
-          <div className="w-72 h-72 rounded-full border-8 border-orange-500 absolute" />
-          <div className="w-48 h-48 rounded-full border-8 border-yellow-400 absolute" />
+          <div className="w-80 h-80 rounded-full bg-gradient-to-b from-yellow-400 to-orange-600 blur-2xl" />
         </div>
 
         {/* Mascot Header Icon */}
@@ -52,16 +50,16 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
         {/* Title */}
         <h2 className="relative font-['Bangers'] text-4xl sm:text-5xl text-[#ffeb3b] tracking-wider drop-shadow-[0_3px_3px_rgba(0,0,0,0.9)]">
           {isFinalWin
-            ? "THAT'S ALL FOLKS!"
+            ? "CAUGHT YOU, ZIPPY!"
             : (isStageClear ? "STAGE CLEAR!" : "OUCH! CHASE FAILED!")}
         </h2>
 
         <p className="text-sm font-mono text-amber-200 mt-2 mb-6">
           {isFinalWin
-            ? '🎊 恭喜！威利狼終於成功逮住了神出鬼沒的嗶嗶鳥！'
+            ? '🎊 恭喜！浣熊洛可終於成功逮住了神出鬼沒的跳鼠吉皮！'
             : (isStageClear
-                ? `🚀 成功在第 ${stageNum} 關捕獲嗶嗶鳥，準備迎戰下一關！`
-                : '💨 嗶嗶鳥發出嘲弄的 Beep-Beep 聲逃離了視野！')}
+                ? `🚀 成功在第 ${stageNum} 關捕獲跳鼠吉皮，準備迎戰下一關！`
+                : '💨 跳鼠吉皮發出嘲弄的吱吱聲，一蹦一跳逃離了視野！')}
         </p>
 
         {/* Stats Card */}

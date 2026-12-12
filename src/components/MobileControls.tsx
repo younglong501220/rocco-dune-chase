@@ -88,7 +88,7 @@ export const MobileControls: React.FC<MobileControlsProps> = ({
         </button>
       </div>
 
-      {/* ACME Special Gadgets */}
+      {/* TINKERCO Special Gadgets */}
       <div className="flex items-center gap-2">
         {/* Rocket Boost (Hold) */}
         <button

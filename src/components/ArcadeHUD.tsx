@@ -59,7 +59,7 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 font-['Bangers'] tracking-wider text-lg md:text-xl text-[#ffeb3b] drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
             <span className="text-xl">🏜️</span>
-            <span>DESERT DEMOLITION</span>
+            <span>ROCCO'S DUNE CHASE</span>
           </div>
 
           <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-black/50 border border-[#ff9100]/40 font-mono text-[11px]">
@@ -72,13 +72,13 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
         <div className="flex-1 min-w-[200px] max-w-sm mx-auto flex flex-col gap-1">
           <div className="flex items-center justify-between text-[11px] font-mono px-1">
             <span className="text-stone-300 flex items-center gap-1">
-              <span>🐺 威利狼</span>
+              <span>🦝 洛可</span>
             </span>
             <span className={`font-bold font-mono transition-colors ${isClose ? 'text-[#00e676] animate-pulse' : 'text-[#ffcc00]'}`}>
               {isClose ? '🎯 進入捕獲範圍！' : `距離: ${distance}m`}
             </span>
             <span className="text-[#00e5ff] flex items-center gap-1">
-              <span>嗶嗶鳥 🐦</span>
+              <span>吉皮 🐭</span>
             </span>
           </div>
 
@@ -93,17 +93,17 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
               style={{ width: `${distancePercent}%` }}
             />
 
-            {/* Moving Coyote marker */}
+            {/* Moving Raccoon marker */}
             <div
               className="absolute top-1/2 -translate-y-1/2 -ml-2 text-xs transition-all pointer-events-none"
               style={{ left: `${Math.min(92, Math.max(8, distancePercent))}%` }}
             >
-              🐺
+              🦝
             </div>
           </div>
         </div>
 
-        {/* Zone 3: Score & ACME Arsenal */}
+        {/* Zone 3: Score & TINKERCO Arsenal */}
         <div className="flex items-center gap-3">
           {/* Rocket fuel meter */}
           <div className="flex items-center gap-1.5 bg-black/60 px-2 py-1 rounded border border-red-500/50">
@@ -121,13 +121,13 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
             </span>
           </div>
 
-          {/* ACME Springs & TNT counters */}
+          {/* TINKERCO Springs & TNT counters */}
           <div className="hidden lg:flex items-center gap-2 font-mono text-xs">
             <div className="flex items-center gap-1 bg-black/60 px-2 py-1 rounded border border-yellow-500/40 text-yellow-300" title="超級彈簧 [X]">
               <span>🦘</span>
               <span className="font-bold tabular-nums">x{springsCount}</span>
             </div>
-            <div className="flex items-center gap-1 bg-black/60 px-2 py-1 rounded border border-red-500/40 text-red-300" title="ACME炸藥 [C]">
+            <div className="flex items-center gap-1 bg-black/60 px-2 py-1 rounded border border-red-500/40 text-red-300" title="TINKERCO炸藥 [C]">
               <span>💣</span>
               <span className="font-bold tabular-nums">x{tntCount}</span>
             </div>
@@ -160,7 +160,7 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
             <button
               onClick={onOpenManual}
               className="p-1.5 rounded hover:bg-white/10 text-stone-300 transition-colors"
-              title="ACME 說明手冊"
+              title="TINKERCO 說明手冊"
             >
               <BookOpen size={16} />
             </button>

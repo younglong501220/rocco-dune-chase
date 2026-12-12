@@ -1,4 +1,4 @@
-import { LevelConfig, Platform, AcmeItem, Obstacle } from './types';
+import { LevelConfig, Platform, TinkerItem, Obstacle } from './types';
 
 export const LEVELS: LevelConfig[] = [
   {
@@ -7,7 +7,7 @@ export const LEVELS: LevelConfig[] = [
     subtitle: 'Classic Red Rock Gorge',
     zoneName: 'RED ROCK CANYON',
     length: 3600,
-    roadRunnerBaseSpeed: 4.2,
+    jerboaBaseSpeed: 4.2,
     skyGradient: ['#ff8c42', '#ffd166'],
     canyonColor: '#c85a17',
     plateauColor: '#a0380c',
@@ -41,7 +41,7 @@ export const LEVELS: LevelConfig[] = [
     subtitle: 'Danger Mesa & Rope Bridges',
     zoneName: 'DANGER MESA',
     length: 4200,
-    roadRunnerBaseSpeed: 4.8,
+    jerboaBaseSpeed: 4.8,
     skyGradient: ['#e74c3c', '#f39c12'],
     canyonColor: '#962d14',
     plateauColor: '#6c1d09',
@@ -72,11 +72,11 @@ export const LEVELS: LevelConfig[] = [
   },
   {
     id: 3,
-    title: '第三關：ACME 軍火庫 & 採礦鐵道',
-    subtitle: 'Acme Industrial Depot & Rail Mines',
-    zoneName: 'ACME DEPOT',
+    title: '第三關：TINKERCO 軍火庫 & 採礦鐵道',
+    subtitle: 'Tinkerco Workshop Depot & Rail Mines',
+    zoneName: 'TINKERCO DEPOT',
     length: 5000,
-    roadRunnerBaseSpeed: 5.4,
+    jerboaBaseSpeed: 5.4,
     skyGradient: ['#8e44ad', '#d35400'],
     canyonColor: '#4a235a',
     plateauColor: '#341940',
@@ -110,11 +110,11 @@ export const LEVELS: LevelConfig[] = [
 
 export function createProceduralChunk(startX: number, chunkIndex: number): {
   platforms: Platform[];
-  items: AcmeItem[];
+  items: TinkerItem[];
   obstacles: Obstacle[];
 } {
   const platforms: Platform[] = [];
-  const items: AcmeItem[] = [];
+  const items: TinkerItem[] = [];
   const obstacles: Obstacle[] = [];
 
   const groundWidth = 700 + Math.random() * 400;
@@ -149,7 +149,7 @@ export function createProceduralChunk(startX: number, chunkIndex: number): {
     });
 
     // Item on ledge
-    const types: AcmeItem['type'][] = ['rocket_fuel', 'spring', 'tnt', 'mystery_box', 'bird_seed'];
+    const types: TinkerItem['type'][] = ['rocket_fuel', 'spring', 'tnt', 'mystery_box', 'bird_seed'];
     items.push({
       id: `proc_item_ledge_${startX}`,
       x: ledgeX + ledgeW / 2 - 17,
@@ -164,7 +164,7 @@ export function createProceduralChunk(startX: number, chunkIndex: number): {
 
   // Ground item
   if (Math.random() > 0.5) {
-    const types: AcmeItem['type'][] = ['rocket_fuel', 'spring', 'tnt', 'bird_seed'];
+    const types: TinkerItem['type'][] = ['rocket_fuel', 'spring', 'tnt', 'bird_seed'];
     items.push({
       id: `proc_item_ground_${startX}`,
       x: startX + 150 + Math.random() * 300,

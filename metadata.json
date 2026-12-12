@@ -1,6 +1,6 @@
 {
-  "name": "Desert Demolition: 防爆沙漠",
-  "description": "A classic 16-bit arcade homage to Desert Demolition featuring Wile E. Coyote & Road Runner with ACME gadgets, slapstick physics, and synthesized sound effects.",
+  "name": "浣熊洛可：沙丘大追擊 (Rocco's Dune Chase)",
+  "description": "An original 16-bit style cartoon chase: Rocco the raccoon inventor chases Zippy the jerboa across the dunes with home-made TINKERCO gadgets, slapstick physics and synthesized sound effects.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

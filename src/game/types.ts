@@ -1,4 +1,4 @@
-export type GameMode = 'story' | 'endless' | 'acme_lab';
+export type GameMode = 'story' | 'endless' | 'tinker_lab';
 
 export type GameState = 'MENU' | 'PLAYING' | 'PAUSED' | 'STAGE_CLEAR' | 'GAME_OVER';
 
@@ -7,7 +7,7 @@ export interface Vector2D {
   y: number;
 }
 
-export type CoyoteActionState = 
+export type RaccoonActionState = 
   | 'idle' 
   | 'running' 
   | 'jumping' 
@@ -18,7 +18,7 @@ export type CoyoteActionState =
   | 'squashed' 
   | 'exploded';
 
-export interface CoyoteEntity {
+export interface RaccoonEntity {
   x: number;
   y: number;
   w: number;
@@ -27,7 +27,7 @@ export interface CoyoteEntity {
   vy: number;
   facing: 1 | -1;
   grounded: boolean;
-  actionState: CoyoteActionState;
+  actionState: RaccoonActionState;
   rocketFuel: number; // 0 - 100
   isRocketing: boolean;
   tntCount: number;
@@ -40,7 +40,7 @@ export interface CoyoteEntity {
   animFrame: number;
 }
 
-export interface RoadRunnerEntity {
+export interface JerboaEntity {
   x: number;
   y: number;
   w: number;
@@ -69,7 +69,7 @@ export interface Platform {
   };
 }
 
-export interface AcmeItem {
+export interface TinkerItem {
   id: string;
   x: number;
   y: number;
@@ -148,9 +148,9 @@ export interface LevelConfig {
   subtitle: string;
   zoneName: string;
   length: number;
-  roadRunnerBaseSpeed: number;
+  jerboaBaseSpeed: number;
   platforms: Platform[];
-  items: AcmeItem[];
+  items: TinkerItem[];
   obstacles: Obstacle[];
   skyGradient: [string, string];
   canyonColor: string;

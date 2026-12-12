@@ -1,5 +1,5 @@
 /**
- * Synthesized Web Audio Sound System for Desert Demolition
+ * Synthesized Web Audio Sound System for Rocco's Dune Chase
  * Authentic 16-bit / cartoon slapstick audio effects & ragtime chiptune background score.
  */
 
@@ -62,7 +62,7 @@ class SoundEngine {
   public isBgmOn(): boolean { return this.bgmEnabled; }
 
   /**
-   * Iconic Road Runner Beep-Beep sound
+   * Zippy the jerboa squeak-squeak sound
    */
   public playBeep(): void {
     if (!this.sfxEnabled) return;
@@ -88,9 +88,9 @@ class SoundEngine {
       osc.stop(now + timeOffset + 0.1);
     };
 
-    // First "BEEP"
+    // First squeak
     beepTone(0, 920, 1150);
-    // Second higher "BEEP!"
+    // Second higher squeak
     beepTone(0.12, 1050, 1380);
   }
 
@@ -149,7 +149,7 @@ class SoundEngine {
   }
 
   /**
-   * ACME Rocket Whoosh & Burn
+   * TINKERCO Rocket Whoosh & Burn
    */
   public playRocketBurst(): void {
     if (!this.sfxEnabled) return;
@@ -299,7 +299,7 @@ class SoundEngine {
   }
 
   /**
-   * ACME supply crate pickup chime
+   * TINKERCO supply crate pickup chime
    */
   public playPickup(): void {
     if (!this.sfxEnabled) return;
@@ -326,7 +326,7 @@ class SoundEngine {
   }
 
   /**
-   * Victory fanfare "That's All Folks!" Looney Tunes chord
+   * Victory fanfare chord
    */
   public playFanfare(): void {
     if (!this.sfxEnabled) return;
@@ -360,7 +360,7 @@ class SoundEngine {
   }
 
   /**
-   * 16-bit Looney Tunes Desert Ragtime BGM Sequencer
+   * 16-bit Desert Ragtime BGM Sequencer
    */
   public startBgm(): void {
     if (!this.bgmEnabled || this.isBgmPlaying) return;

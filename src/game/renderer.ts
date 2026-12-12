@@ -1,11 +1,11 @@
 import { GameEngine } from './engine';
+import canyonBackdrop from '../assets/images/dune_canyon_backdrop.jpg';
 
 export class GameRenderer {
   private ctx: CanvasRenderingContext2D;
   private width: number;
   private height: number;
   private bgImage: HTMLImageElement | null = null;
-  private titleImage: HTMLImageElement | null = null;
 
   constructor(ctx: CanvasRenderingContext2D, width: number, height: number) {
     this.ctx = ctx;
@@ -14,12 +14,8 @@ export class GameRenderer {
 
     // Load generated backdrops
     const bg = new Image();
-    bg.src = '/src/assets/images/desert_canyon_backdrop_1790691068104.jpg';
+    bg.src = canyonBackdrop;
     bg.onload = () => { this.bgImage = bg; };
-
-    const titleImg = new Image();
-    titleImg.src = '/src/assets/images/coyote_title_poster_1790691095041.jpg';
-    titleImg.onload = () => { this.titleImage = titleImg; };
   }
 
   public setDimensions(width: number, height: number): void {
@@ -54,27 +50,27 @@ export class GameRenderer {
     // 2.2 Obstacles & Painted Tunnel
     this.drawObstacles(engine);
 
-    // 2.3 Items & ACME Crates
+    // 2.3 Items & TINKERCO Crates
     this.drawItems(engine);
 
     // 2.4 Active Thrown TNT & Springs
     this.drawActiveGadgets(engine);
 
-    // 2.5 Road Runner
-    this.drawRoadRunner(engine);
+    // 2.5 Zippy
+    this.drawJerboa(engine);
 
-    // 2.6 Wile E. Coyote
-    this.drawCoyote(engine);
+    // 2.6 Rocco
+    this.drawRaccoon(engine);
 
     // 2.7 Particles & Tumbleweeds
     this.drawParticles(engine);
 
-    // 2.8 Comic Speech Pops ("BEEP-BEEP!", "BOING!", "KABOOM!")
+    // 2.8 Comic Speech Pops ("ZIP-ZIP!", "BOING!", "KABOOM!")
     this.drawSpeechPops(engine);
 
     ctx.restore(); // End world space
 
-    // 3. Vintage "That's All Folks!" Iris Circular Wipe
+    // 3. Iris circular wipe
     if (engine.irisRadius < 0.99) {
       this.drawIrisWipe(engine.irisRadius);
     }
@@ -311,7 +307,7 @@ export class GameRenderer {
         ctx.stroke();
         ctx.restore();
       } else if (obs.type === 'anvil') {
-        // 100-TON ACME ANVIL
+        // 100-TON TINKERCO ANVIL
         ctx.save();
         ctx.fillStyle = '#37474f';
         // Anvil horn (left)
@@ -331,10 +327,10 @@ export class GameRenderer {
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // "ACME" stencil
+        // "TINKERCO" stencil
         ctx.fillStyle = '#cfd8dc';
         ctx.font = 'bold 8px monospace';
-        ctx.fillText('ACME', obs.x + 12, obs.y + 12);
+        ctx.fillText('TINK', obs.x + 12, obs.y + 12);
         ctx.restore();
       } else if (obs.type === 'tnt_barrel') {
         // Red TNT Explosive Barrel
@@ -363,7 +359,7 @@ export class GameRenderer {
 
       const floatY = item.y + Math.sin(Date.now() * 0.005 + item.x) * 4;
 
-      // Wooden ACME Crate Box
+      // Wooden TINKERCO Crate Box
       ctx.save();
       ctx.fillStyle = '#b71c1c';
       ctx.fillRect(item.x, floatY, item.w, item.h);
@@ -374,7 +370,7 @@ export class GameRenderer {
       // Label / Icon inside crate
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 8px monospace';
-      ctx.fillText('ACME', item.x + 4, floatY + 12);
+      ctx.fillText('TINK', item.x + 4, floatY + 12);
 
       if (item.type === 'rocket_fuel') {
         ctx.font = '14px sans-serif';
@@ -442,184 +438,213 @@ export class GameRenderer {
     });
   }
 
-  private drawRoadRunner(engine: GameEngine): void {
+  private drawJerboa(engine: GameEngine): void {
+    // Zippy the jerboa: sandy hopping desert rodent with huge ears and a tufted tail
     const ctx = this.ctx;
-    const rr = engine.roadRunner;
+    const rr = engine.jerboa;
+    const hop = -Math.abs(Math.sin(rr.feetSpin * 0.5)) * 10;
 
     ctx.save();
-    ctx.translate(rr.x, rr.y);
+    ctx.translate(rr.x, rr.y + hop);
 
-    // Sonic dust speed trails behind Road Runner
-    ctx.fillStyle = 'rgba(255, 235, 59, 0.4)';
+    // Dust puff where it last landed
+    ctx.fillStyle = 'rgba(255, 224, 178, 0.45)';
     ctx.beginPath();
-    ctx.ellipse(-15, 38, 24, 6, 0, 0, Math.PI * 2);
+    ctx.ellipse(-10, 44 - hop, 16, 5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Body (Deep blue)
-    ctx.fillStyle = '#1565c0';
-    ctx.beginPath();
-    ctx.ellipse(22, 24, 18, 12, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Tail Feathers (blue & purple plumage)
-    ctx.fillStyle = '#0d47a1';
-    ctx.beginPath();
-    ctx.moveTo(6, 24);
-    ctx.lineTo(-12, 14);
-    ctx.lineTo(4, 20);
-    ctx.lineTo(-8, 26);
-    ctx.lineTo(6, 26);
-    ctx.fill();
-
-    // Slender Neck & Head
-    ctx.strokeStyle = '#1565c0';
-    ctx.lineWidth = 6;
+    // Long thin tail with black-and-white tuft
+    ctx.strokeStyle = '#c8a26b';
+    ctx.lineWidth = 2.5;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(32, 20);
-    ctx.quadraticCurveTo(36, 12, 40, 4);
+    ctx.moveTo(10, 30);
+    ctx.quadraticCurveTo(-8, 40, -22, 18);
     ctx.stroke();
-
-    // Head
-    ctx.fillStyle = '#1565c0';
+    ctx.fillStyle = '#212121';
     ctx.beginPath();
-    ctx.arc(40, 4, 7, 0, Math.PI * 2);
+    ctx.ellipse(-24, 15, 5, 3, -1.0, 0, Math.PI * 2);
     ctx.fill();
-
-    // Purple Head Crest (Crown)
-    ctx.fillStyle = '#6a1b9a';
-    ctx.beginPath();
-    ctx.moveTo(38, 2);
-    ctx.lineTo(34, -10);
-    ctx.lineTo(40, -4);
-    ctx.lineTo(44, -12);
-    ctx.lineTo(42, 2);
-    ctx.fill();
-
-    // Cartoon Beak (Yellow long bill)
-    ctx.fillStyle = '#ffd600';
-    ctx.beginPath();
-    ctx.moveTo(44, 2);
-    ctx.lineTo(58, 5);
-    ctx.lineTo(44, 8);
-    ctx.fill();
-
-    // Cartoon Big Eye
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.arc(42, 3, 3.5, 0, Math.PI * 2);
+    ctx.ellipse(-27, 10, 3, 2, -1.0, 0, Math.PI * 2);
     ctx.fill();
+
+    // Long springy hind legs
+    ctx.strokeStyle = '#c8a26b';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(16, 32);
+    ctx.lineTo(10, 40 - hop * 0.4);
+    ctx.lineTo(22, 44 - hop);
+    ctx.stroke();
+    ctx.fillStyle = '#fff3e0';
+    ctx.beginPath();
+    ctx.ellipse(25, 44 - hop, 6, 2.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Round body
+    ctx.fillStyle = '#e0b97a';
+    ctx.beginPath();
+    ctx.ellipse(22, 26, 14, 12, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#fff3e0';
+    ctx.beginPath();
+    ctx.ellipse(27, 29, 8, 7, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Head
+    ctx.fillStyle = '#e0b97a';
+    ctx.beginPath();
+    ctx.arc(36, 12, 9, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Huge ears
+    ctx.beginPath();
+    ctx.ellipse(30, -4, 5, 13, -0.35, 0, Math.PI * 2);
+    ctx.ellipse(38, -6, 5, 13, 0.15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#f8bbd0';
+    ctx.beginPath();
+    ctx.ellipse(30, -3, 2.5, 9, -0.35, 0, Math.PI * 2);
+    ctx.ellipse(38, -5, 2.5, 9, 0.15, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Eye, nose, whiskers
     ctx.fillStyle = '#000000';
     ctx.beginPath();
-    ctx.arc(43, 3, 1.5, 0, Math.PI * 2);
+    ctx.arc(39, 10, 2.5, 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(40, 9, 0.9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#e91e63';
+    ctx.beginPath();
+    ctx.arc(45, 14, 1.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#5d4037';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(44, 15); ctx.lineTo(52, 13);
+    ctx.moveTo(44, 16); ctx.lineTo(52, 18);
+    ctx.stroke();
 
-    // Tongue out when taunting
+    // Wink + cheeky grin when taunting
     if (rr.tauntTimer > 190) {
-      ctx.fillStyle = '#e91e63';
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.ellipse(56, 10, 5, 2.5, 0.4, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.arc(40, 16, 3, 0.2, Math.PI - 0.2);
+      ctx.stroke();
     }
-
-    // ICONIC CARTOON LEG WHEELS (Whirling red/yellow blur ring)
-    ctx.strokeStyle = '#ffd600';
-    ctx.lineWidth = 3.5;
-    ctx.beginPath();
-    ctx.arc(22, 42, 11, rr.feetSpin, rr.feetSpin + Math.PI * 1.6);
-    ctx.stroke();
-
-    ctx.strokeStyle = '#ff9100';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.arc(24, 43, 9, rr.feetSpin + Math.PI, rr.feetSpin + Math.PI * 2.5);
-    ctx.stroke();
 
     ctx.restore();
   }
 
-  private drawCoyote(engine: GameEngine): void {
+  private drawRaccoon(engine: GameEngine): void {
+    // Rocco the raccoon inventor: masked face, ringed tail, brass goggles
     const ctx = this.ctx;
-    const c = engine.coyote;
+    const c = engine.raccoon;
 
     ctx.save();
     ctx.translate(c.x + (c.facing === -1 ? c.w : 0), c.y);
     ctx.scale(c.facing, 1);
 
-    // Flashing when invulnerable
     if (c.invulnerableTimer > 0 && Math.floor(c.invulnerableTimer / 4) % 2 === 0) {
       ctx.globalAlpha = 0.5;
     }
-
-    // Squashed accordion gag (hit wall/anvil)
     if (c.actionState === 'squashed') {
       ctx.scale(1.4, 0.35);
       ctx.translate(-5, 80);
     }
 
-    // Charred burnt black (from explosion)
-    const bodyColor = c.burnTimer > 0 ? '#263238' : '#795548';
-    const snoutColor = c.burnTimer > 0 ? '#455a64' : '#d7ccc8';
-    const earColor = c.burnTimer > 0 ? '#102027' : '#5d4037';
+    const burnt = c.burnTimer > 0;
+    const bodyColor = burnt ? '#263238' : '#90a4ae';
+    const darkColor = burnt ? '#102027' : '#37474f';
+    const lightColor = burnt ? '#455a64' : '#eceff1';
+    const earColor = darkColor;
 
-    // 1. Torso
+    // Ringed bushy tail
+    for (let i = 0; i < 4; i++) {
+      ctx.fillStyle = i % 2 === 0 ? bodyColor : darkColor;
+      ctx.beginPath();
+      ctx.ellipse(4 - i * 5, 34 - i * 5, 7, 5, -0.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Torso with tool-belt overalls
     ctx.fillStyle = bodyColor;
     ctx.fillRect(10, 16, 22, 28);
-
-    // White chest patch
-    if (c.burnTimer === 0) {
-      ctx.fillStyle = '#efebe9';
-      ctx.fillRect(16, 20, 12, 18);
+    if (!burnt) {
+      ctx.fillStyle = '#5c6bc0';
+      ctx.fillRect(10, 28, 22, 16);
+      ctx.fillStyle = '#ffb300';
+      ctx.fillRect(10, 30, 22, 3);
     }
 
-    // 2. Head & Snout
+    // Head
     ctx.fillStyle = bodyColor;
     ctx.beginPath();
-    ctx.arc(20, 12, 12, 0, Math.PI * 2);
+    ctx.arc(21, 10, 12, 0, Math.PI * 2);
     ctx.fill();
 
-    // Long pointed muzzle
-    ctx.fillStyle = snoutColor;
+    // Round ears
+    ctx.fillStyle = darkColor;
     ctx.beginPath();
-    ctx.moveTo(22, 10);
-    ctx.lineTo(38, 14);
-    ctx.lineTo(24, 19);
+    ctx.arc(12, 0, 5, 0, Math.PI * 2);
+    ctx.arc(26, -2, 5, 0, Math.PI * 2);
     ctx.fill();
 
-    // Black nose tip
+    // Short light muzzle + black nose
+    ctx.fillStyle = lightColor;
+    ctx.beginPath();
+    ctx.ellipse(30, 14, 8, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
     ctx.fillStyle = '#000000';
     ctx.beginPath();
-    ctx.arc(38, 14, 2.5, 0, Math.PI * 2);
+    ctx.arc(37, 13, 2.5, 0, Math.PI * 2);
     ctx.fill();
 
-    // Big expressive cartoon eyes
+    // Bandit mask band
+    ctx.fillStyle = darkColor;
+    ctx.beginPath();
+    ctx.ellipse(24, 7, 11, 4.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Eyes
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.arc(22, 7, 4.5, 0, Math.PI * 2);
+    ctx.arc(25, 7, 3.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = '#000000';
     ctx.beginPath();
-    // Eye look directions
     if (c.actionState === 'cliff_hang') {
-      // Looking down or at viewer with dread!
-      ctx.arc(22, 9, 2, 0, Math.PI * 2);
+      ctx.arc(25, 9, 1.8, 0, Math.PI * 2);
     } else {
-      ctx.arc(24, 7, 2, 0, Math.PI * 2);
+      ctx.arc(26.5, 7, 1.8, 0, Math.PI * 2);
     }
     ctx.fill();
 
-    // Long twitchy ears
-    ctx.fillStyle = earColor;
-    ctx.beginPath();
-    ctx.moveTo(14, 8); ctx.lineTo(10, -12); ctx.lineTo(18, 6);
-    ctx.moveTo(20, 8); ctx.lineTo(22, -14); ctx.lineTo(26, 6);
-    ctx.fill();
+    // Brass goggles pushed up on forehead
+    if (!burnt) {
+      ctx.fillStyle = '#ffb300';
+      ctx.fillRect(10, -3, 22, 3);
+      ctx.fillStyle = '#4fc3f7';
+      ctx.strokeStyle = '#ff8f00';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(18, -2, 3.5, 0, Math.PI * 2);
+      ctx.arc(26, -3, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
 
     // 3. Legs
     ctx.fillStyle = earColor;
     if (c.actionState === 'cliff_hang') {
       // Frantic bicycling mid-air legs
-      const legCycle = Math.sin(engine.coyote.cliffHangTimer * 0.8) * 10;
+      const legCycle = Math.sin(engine.raccoon.cliffHangTimer * 0.8) * 10;
       ctx.fillRect(12, 44, 6, 12 + legCycle);
       ctx.fillRect(22, 44, 6, 12 - legCycle);
     } else if (c.actionState === 'running') {
@@ -631,7 +656,7 @@ export class GameRenderer {
       ctx.fillRect(22, 44, 6, 12);
     }
 
-    // 4. ACME Rocket Booster Skates
+    // 4. TINKERCO Rocket Booster Skates
     if (c.isRocketing) {
       // Red rocket strapped to back
       ctx.fillStyle = '#d32f2f';
@@ -782,19 +807,15 @@ export class GameRenderer {
     ctx.arc(w / 2, h / 2, Math.max(0, r), 0, Math.PI * 2, true);
     ctx.fill();
 
-    // Red cartoon concentric rings around iris edge
+    // Simple golden edge on the iris
     if (r > 10 && r < maxR) {
-      ctx.strokeStyle = '#d32f2f';
-      ctx.lineWidth = 14;
+      ctx.strokeStyle = '#ffca28';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([10, 8]);
       ctx.beginPath();
       ctx.arc(w / 2, h / 2, r, 0, Math.PI * 2);
       ctx.stroke();
-
-      ctx.strokeStyle = '#f57c00';
-      ctx.lineWidth = 8;
-      ctx.beginPath();
-      ctx.arc(w / 2, h / 2, r + 10, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.setLineDash([]);
     }
     ctx.restore();
   }
