@@ -104,7 +104,7 @@ export const ArcadeHUD: React.FC<ArcadeHUDProps> = ({
         </div>
 
         {/* Zone 3: Score & TINKERCO Arsenal */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap justify-end items-center gap-2 sm:gap-3">
           {/* Rocket fuel meter */}
           <div className="flex items-center gap-1.5 bg-black/60 px-2 py-1 rounded border border-red-500/50">
             <span className="text-xs" title="火箭推進燃料 [Z]">🚀</span>
